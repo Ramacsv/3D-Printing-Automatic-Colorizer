@@ -55,7 +55,7 @@ To run focused unit tests and create platform installers:
 
 ```sh
 npm test
-npm run package:linux     # AppImage, deb, rpm
+npm run package:linux     # Portable AppImage
 npm run package:windows   # NSIS installer
 npm run package:mac       # dmg
 ```
@@ -64,7 +64,7 @@ Build each native installer on its target OS (macOS signing/notarization is not 
 
 To publish installers, push a version tag such as `v1.0.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux and attaches the installers to that release. The website automatically links visitors to the matching installer when the release is available.
 
-The GitHub Pages website is `index.html` at the repository root. `site.css` and `download.js` provide the responsive presentation and platform-aware release links.
+The GitHub Pages website is `index.html` at the repository root. `site.css` and `download.js` provide the responsive presentation and platform-aware direct installer links; visitors download the matching asset without landing on the GitHub Releases page.
 
 ## Workflow
 

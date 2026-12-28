@@ -1,6 +1,6 @@
 {
   "name": "chroma-forge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline image-guided colorization for 3D printing models",
   "main": "electron/main.cjs",
   "type": "module",
@@ -9,9 +9,9 @@
     "build": "vite build",
     "start": "npm run build && electron .",
     "test": "node --test",
-    "package:linux": "npm run build && electron-builder --linux AppImage deb rpm",
-    "package:windows": "npm run build && electron-builder --win nsis",
-    "package:mac": "npm run build && electron-builder --mac dmg"
+    "package:linux": "npm run build && electron-builder --linux AppImage --publish never",
+    "package:windows": "npm run build && electron-builder --win nsis --publish never",
+    "package:mac": "npm run build && electron-builder --mac dmg --publish never"
   },
   "dependencies": {
     "heic2any": "0.0.4",
@@ -40,14 +40,22 @@
     },
     "mac": {
       "category": "public.app-category.graphics-design",
-      "target": ["dmg"]
+      "target": [
+        "dmg"
+      ]
     },
     "win": {
-      "target": ["nsis"]
+      "target": [
+        "nsis"
+      ]
     },
     "linux": {
       "category": "Graphics",
-      "target": ["AppImage", "deb", "rpm"]
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ]
     }
   }
 }
