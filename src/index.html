@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <title>ChromaForge — Image-guided 3D colorization</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ChromaForge home">
+          <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+          <span>chroma<span class="brand-light">forge</span></span>
+          <span class="version-tag">BETA</span>
+        </a>
+        <div class="topbar-center"><span class="status-dot"></span><span id="project-title">New colorization</span></div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="icon-button" title="Toggle light/dark theme" aria-label="Toggle theme">☼</button>
+          <button id="export-button" class="primary-button" disabled><span>Export model</span><span class="button-arrow">↗</span></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="panel-heading">
+            <div><div class="eyebrow">WORKSPACE</div><h1>Colorize model</h1></div>
+            <span class="step-badge">01 / 03</span>
+          </div>
+          <section class="input-section">
+            <div class="section-title"><span class="section-number">01</span><h2>Source files</h2></div>
+            <button class="file-card" id="model-picker">
+              <span class="file-icon model-icon">▧</span>
+              <span class="file-copy"><strong id="model-file-name">Add 3D model</strong><small id="model-file-meta">3MF, STL, OBJ, AMF, STEP</small></span>
+              <span class="add-icon">+</span>
+              <input id="model-input" type="file" accept=".3mf,.stl,.obj,.amf,.step,.stp" hidden />
+            </button>
+            <button class="file-card" id="image-picker">
+              <span class="file-icon image-icon">▧</span>
+              <span class="file-copy"><strong id="image-file-name">Add reference image</strong><small id="image-file-meta">JPG, PNG, SVG, TIFF, HEIC, WebP</small></span>
+              <span class="add-icon">+</span>
+              <input id="image-input" type="file" accept=".jpg,.jpeg,.png,.svg,.tif,.tiff,.heic,.heif,.webp" hidden />
+            </button>
+          </section>
+
+          <section class="input-section controls-section">
+            <div class="section-title"><span class="section-number">02</span><h2>Color mapping</h2></div>
+            <label class="field-label" for="mapping-mode">Mapping mode</label>
+            <div class="select-wrap"><select id="mapping-mode">
+              <option value="planar">Planar projection</option>
+              <option value="triplanar">Tri-planar projection</option>
+              <option value="palette">Palette quantization</option>
+            </select><span class="select-chevron">⌄</span></div>
+            <div id="projection-controls">
+              <div class="control-label-row"><label class="field-label" for="projection-axis">Projection plane</label></div>
+              <div class="segmented" id="axis-control">
+                <button data-axis="xy" class="selected">Top</button><button data-axis="xz">Front</button><button data-axis="yz">Side</button>
+              </div>
+              <div class="slider-row"><label class="field-label" for="rotation">Rotation</label><output id="rotation-value">0°</output></div>
+              <input id="rotation" type="range" min="-180" max="180" value="0" />
+              <div class="slider-row"><label class="field-label" for="scale">Image scale</label><output id="scale-value">1.00×</output></div>
+              <input id="scale" type="range" min="0.4" max="2.5" step="0.01" value="1" />
+              <div class="slider-row"><label class="field-label" for="offset-x">Horizontal offset</label><output id="offset-x-value">0%</output></div>
+              <input id="offset-x" type="range" min="-50" max="50" value="0" />
+              <div class="slider-row"><label class="field-label" for="offset-y">Vertical offset</label><output id="offset-y-value">0%</output></div>
+              <input id="offset-y" type="range" min="-50" max="50" value="0" />
+            </div>
+            <div class="slider-row filament-label"><label class="field-label" for="filament-count">Filament colors</label><output id="filament-value">6 colors</output></div>
+            <input id="filament-count" type="range" min="2" max="16" value="6" />
+            <div class="palette" id="palette-swatches" aria-label="Generated color palette"></div>
+          </section>
+
+          <div class="sidebar-spacer"></div>
+          <div class="export-settings">
+            <div class="section-title"><span class="section-number">03</span><h2>Export format</h2></div>
+            <div class="select-wrap"><select id="export-format">
+              <option value="3mf">3MF — color + geometry</option>
+              <option value="obj">OBJ — color + geometry</option>
+              <option value="amf">AMF — color + geometry</option>
+              <option value="stl">STL — geometry only</option>
+            </select><span class="select-chevron">⌄</span></div>
+            <div id="stl-warning" class="notice" hidden><span>!</span><p>STL does not store color. Choose 3MF, OBJ, or AMF to preserve your palette.</p></div>
+            <p class="privacy-note"><span class="lock-icon">◈</span> Files stay on your device</p>
+          </div>
+        </aside>
+
+        <section class="viewport-column">
+          <div class="viewport-toolbar">
+            <div class="view-tabs"><button class="view-tab active" data-view="model">3D Preview</button><button class="view-tab" data-view="reference">Reference</button></div>
+            <div class="viewport-tools"><span id="model-dimensions" class="dimension-label">No model loaded</span><button id="fit-view" class="tool-button" title="Fit model to view">⌗</button></div>
+          </div>
+          <div class="viewport" id="viewport">
+            <canvas id="three-canvas"></canvas>
+            <div id="empty-state" class="empty-state">
+              <div class="drop-illustration"><div class="drop-ring"></div><span class="drop-cube">◇</span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
+              <h2>Bring your model to life</h2>
+              <p>Drop a 3D model here, then add a reference image<br />to start your colorization.</p>
+              <button id="browse-model" class="secondary-button">Browse 3D model <span>↑</span></button>
+              <div class="supported-formats">3MF&nbsp; · &nbsp;STL&nbsp; · &nbsp;OBJ&nbsp; · &nbsp;AMF&nbsp; · &nbsp;STEP</div>
+            </div>
+            <div id="reference-preview" class="reference-preview" hidden><img id="reference-image" alt="Reference image preview" /><p>Reference image</p></div>
+            <div class="viewport-overlay">
+              <div class="view-cube"><span>Y</span><div class="cube-face">TOP</div><span>X</span></div>
+              <div class="orbit-hint">Drag to orbit <span>·</span> Scroll to zoom</div>
+            </div>
+            <div id="loading-state" class="loading-state" hidden><div class="loader"></div><span>Preparing your model…</span></div>
+          </div>
+          <footer class="viewport-footer">
+            <div class="footer-info"><span class="footer-dot"></span><span id="status-text">Ready when you are</span></div>
+            <div class="footer-actions"><button id="reset-colors" class="text-button" disabled>Reset colorization</button><span class="footer-divider"></span><button id="help-button" class="text-button">Keyboard shortcuts <kbd>?</kbd></button></div>
+          </footer>
+        </section>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="modal-backdrop" class="modal-backdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-icon">!</div><h2 id="modal-title">Export without color?</h2>
+          <p>STL files cannot store color data. Your geometry will be exported, but the colorization will not appear in the file.</p>
+          <div class="modal-actions"><button id="cancel-export" class="secondary-button">Choose another format</button><button id="confirm-export" class="primary-button">Export STL anyway</button></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/renderer.js"></script>
+  </body>
+</html>

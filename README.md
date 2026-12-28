@@ -1,0 +1,86 @@
+# ChromaForge
+
+ChromaForge is a free, open-source desktop tool for mapping a 2D reference image onto a 3D printing model. Import and colorization happen locally; files are not uploaded.
+
+The repository root also contains the public product website. Its download links resolve to the latest platform installer attached to a GitHub release.
+
+## Features
+
+- Native Electron desktop shell for macOS, Windows, and Linux.
+- 3D input: 3MF, STL, OBJ, AMF, STEP/STP.
+- Reference image input: JPEG, PNG, SVG, TIFF, HEIF/HEIC, and WebP.
+- Planar and tri-planar projection, rotation, scale, offsets, and a 2–16 color palette.
+- Interactive Three.js viewport with orbit/zoom, dark/light themes, drag and drop, and native save dialog.
+- Export as 3MF, OBJ, AMF, or STL. STL has no standard color support and is exported as geometry only with a warning.
+
+## Tech stack and layout
+
+```text
+chroma-forge/
+├── electron/
+│   ├── main.cjs          # Native window and save dialog
+│   └── preload.cjs       # Minimal isolated renderer API
+├── scripts/
+│   └── dev.cjs           # Starts Vite and Electron together
+├── src/
+│   ├── colorize.js       # Projection and palette quantization
+│   ├── exporters.js      # 3MF, OBJ, AMF, and STL serializers
+│   ├── index.html        # Desktop UI
+│   ├── renderer.js       # Import, preview, UI interactions
+│   └── styles.css
+├── test/                 # Node test-runner coverage
+├── vite.config.js        # Bundling and local OpenCascade assets
+├── package.json
+└── LICENSE               # MIT
+```
+
+Electron, Vite, Three.js, JSZip, occt-import-js, UTIF, and heic2any are open-source components. The app does not require an account or network connection after installation. Models and reference photos remain on-device.
+
+## Run from source
+
+Requirements: Node.js 20.19+ or 22.12+, npm, and a supported desktop environment with WebGL.
+
+```sh
+npm install
+npm run dev
+```
+
+To run the production bundle locally:
+
+```sh
+npm start
+```
+
+To run focused unit tests and create platform installers:
+
+```sh
+npm test
+npm run package:linux     # AppImage, deb, rpm
+npm run package:windows   # NSIS installer
+npm run package:mac       # dmg
+```
+
+Build each native installer on its target OS (macOS signing/notarization is not configured). Electron Builder's host and packaging requirements apply.
+
+To publish installers, push a version tag such as `v1.0.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux and attaches the installers to that release. The website automatically links visitors to the matching installer when the release is available.
+
+The GitHub Pages website is `index.html` at the repository root. `site.css` and `download.js` provide the responsive presentation and platform-aware release links.
+
+## Workflow
+
+1. Add a 3D model and a reference image, or drop either into the viewport.
+2. Choose planar, tri-planar, or palette mapping; adjust projection and filament count.
+3. Pick an export format and save. The suggested name is `[original_model_name] colorized.[format]`.
+
+Color assignment is per triangle. The generated palette is a compact image-derived approximation, not a slicer-specific filament/material profile. OBJ stores vertex colors in the common extended `v x y z r g b` form; OBJ readers vary in support for this extension. 3MF uses base-material color properties; AMF uses colored material volumes. Verify color/material support in the target slicer.
+
+## Format notes
+
+- 3MF, STL, OBJ, and AMF are parsed with the corresponding Three.js loaders. STEP/STP is triangulated locally by OpenCascade through WebAssembly.
+- TIFF uses UTIF; HEIC/HEIF is converted locally by heic2any. Animated or multi-page inputs use the first frame/page.
+- Exported 3MF and AMF contain triangulated geometry and per-triangle materials. They do not preserve original assemblies, units, metadata, or editable CAD features.
+- STL is geometry only. Color extensions used by some slicers are non-standard and are intentionally not emitted.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Third-party dependencies retain their respective licenses.
