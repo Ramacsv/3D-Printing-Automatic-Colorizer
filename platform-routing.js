@@ -13,3 +13,8 @@ export function platformPage(platform) {
 export function appImageCommand(downloadUrl) {
   return `curl -L ${downloadUrl} -o ChromaForge.AppImage && chmod +x ChromaForge.AppImage && ./ChromaForge.AppImage`;
 }
+
+export function sha256Hex(digest) {
+  const match = /^sha256:([a-f0-9]{64})$/i.exec(digest || '');
+  return match ? match[1].toLowerCase() : null;
+}

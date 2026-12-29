@@ -27,6 +27,12 @@
 .linux-command-label button:hover { border-color: var(--acid); }
 .linux-command-wrap code { display: block; overflow-wrap: anywhere; color: #c7fa79; font: 10px/1.8 var(--mono); }
 .mac-command-wrap { margin-top: 20px; }
+.checksum-row { margin-top: 19px; padding: 12px 14px; border: 1px solid #37392f; border-radius: 7px; background: #171812; }
+.checksum-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #93958a; font: 8px var(--mono); letter-spacing: .08em; }
+.checksum-heading button { border: 1px solid #42443a; border-radius: 5px; padding: 6px 9px; color: #d8d9d1; background: #20211b; font: 9px var(--sans); cursor: pointer; }
+.checksum-heading button:hover { border-color: var(--acid); }
+.checksum-value { display: block; margin-top: 10px; overflow-wrap: anywhere; color: #c7fa79; font: 9px/1.7 var(--mono); user-select: all; }
+#checksum-copy-status { margin-top: 5px; color: #77796f; font-size: 8px; }
 #copy-status { margin-top: 8px; color: #888a80; font-size: 9px; }
 .os-switch { display: flex; justify-content: center; gap: 18px; margin-top: 24px; color: #898b81; font-size: 10px; }
 .os-switch a:hover { color: var(--acid); }

@@ -27,6 +27,11 @@
           <a class="button button-primary os-download" id="download-installer" href="#" aria-disabled="true">Download Linux AppImage <span class="button-icon">↓</span></a>
           <div class="os-release"><strong id="release-version">Finding the latest version…</strong><span id="release-status" aria-live="polite">Checking the Linux AppImage.</span></div>
         </div>
+        <div class="checksum-row">
+          <div class="checksum-heading"><span>INSTALLER SHA-256</span><button id="copy-sha256" type="button">Copy</button></div>
+          <code class="checksum-value" id="installer-sha256">Loading checksum…</code>
+          <div id="checksum-copy-status" aria-live="polite">Use this digest to verify the downloaded AppImage.</div>
+        </div>
         <p class="os-platform-note" id="platform-note">x86_64 Linux · no installer or root access required.</p>
         <div class="linux-command-wrap">
           <div class="linux-command-label"><span>DOWNLOAD AND RUN IN TERMINAL</span><button id="copy-command" type="button">Copy command</button></div>

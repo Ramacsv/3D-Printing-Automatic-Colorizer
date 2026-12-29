@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appImageCommand, detectPlatform, platformPage } from '../platform-routing.js';
+import { appImageCommand, detectPlatform, platformPage, sha256Hex } from '../platform-routing.js';
 
 test('detects Mac, Windows, and Linux browser platforms', () => {
   assert.equal(detectPlatform('macOS', 'Mozilla/5.0'), 'mac');
@@ -24,4 +24,11 @@ test('Linux AppImage command downloads, marks executable, and launches the app',
     appImageCommand('https://example.test/ChromaForge.AppImage'),
     'curl -L https://example.test/ChromaForge.AppImage -o ChromaForge.AppImage && chmod +x ChromaForge.AppImage && ./ChromaForge.AppImage'
   );
+});
+
+test('reads valid GitHub SHA-256 digests and rejects missing or malformed digests', () => {
+  const digest = `sha256:${'A'.repeat(64)}`;
+  assert.equal(sha256Hex(digest), 'a'.repeat(64));
+  assert.equal(sha256Hex('sha1:abc'), null);
+  assert.equal(sha256Hex(undefined), null);
 });

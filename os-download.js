@@ -1,4 +1,4 @@
-import { appImageCommand, detectPlatform } from './platform-routing.js';
+import { appImageCommand, detectPlatform, sha256Hex } from './platform-routing.js';
 
 const repository = 'Ramacsv/3D-Printing-Automatic-Colorizer';
 const currentPlatform = detectPlatform(
@@ -25,6 +25,8 @@ function setUnavailable() {
   }
   const status = document.querySelector('#release-status');
   if (status) status.textContent = 'Could not load the latest installer. Please try again in a moment.';
+  const checksum = document.querySelector('#installer-sha256');
+  if (checksum) checksum.textContent = 'SHA-256 unavailable';
 }
 
 async function loadInstaller() {
@@ -45,6 +47,9 @@ async function loadInstaller() {
   if (version) version.textContent = `${release.tag_name} · ${labels[expectedPlatform]}`;
   const status = document.querySelector('#release-status');
   if (status) status.textContent = `Ready to download ${asset.name} (${(asset.size / 1048576).toFixed(0)} MB).`;
+
+  const checksum = document.querySelector('#installer-sha256');
+  if (checksum) checksum.textContent = sha256Hex(asset.digest) || 'SHA-256 unavailable';
 
   const command = document.querySelector('#linux-command');
   if (command && expectedPlatform === 'linux') {
@@ -67,6 +72,19 @@ document.querySelector('#copy-command')?.addEventListener('click', async () => {
     setTimeout(() => { button.textContent = 'Copy command'; }, 1400);
   } catch {
     document.querySelector('#copy-status').textContent = 'Select and copy the command above.';
+  }
+});
+
+document.querySelector('#copy-sha256')?.addEventListener('click', async () => {
+  const checksum = document.querySelector('#installer-sha256')?.textContent;
+  if (!checksum || !/^[a-f0-9]{64}$/.test(checksum)) return;
+  try {
+    await navigator.clipboard.writeText(checksum);
+    const button = document.querySelector('#copy-sha256');
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = 'Copy'; }, 1400);
+  } catch {
+    document.querySelector('#checksum-copy-status').textContent = 'Select and copy the SHA-256 value.';
   }
 });
 

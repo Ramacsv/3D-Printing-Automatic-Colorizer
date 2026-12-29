@@ -27,6 +27,11 @@
           <a class="button button-primary os-download" id="download-installer" href="#" aria-disabled="true">Download for macOS <span class="button-icon">↓</span></a>
           <div class="os-release"><strong id="release-version">Finding the latest version…</strong><span id="release-status" aria-live="polite">Checking the macOS installer.</span></div>
         </div>
+        <div class="checksum-row">
+          <div class="checksum-heading"><span>INSTALLER SHA-256</span><button id="copy-sha256" type="button">Copy</button></div>
+          <code class="checksum-value" id="installer-sha256">Loading checksum…</code>
+          <div id="checksum-copy-status" aria-live="polite">Use this digest to verify the downloaded DMG.</div>
+        </div>
         <p class="os-platform-note" id="platform-note">Universal DMG supports Apple silicon and Intel Macs.</p>
         <div class="os-steps">
           <div class="os-step"><span class="os-step-num">1</span><span><b>Open the DMG</b><small>The disk image shows ChromaForge beside an Applications folder shortcut.</small></span></div>

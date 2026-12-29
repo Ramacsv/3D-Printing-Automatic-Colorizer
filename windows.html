@@ -27,6 +27,11 @@
           <a class="button button-primary os-download" id="download-installer" href="#" aria-disabled="true">Download for Windows <span class="button-icon">↓</span></a>
           <div class="os-release"><strong id="release-version">Finding the latest version…</strong><span id="release-status" aria-live="polite">Checking the Windows installer.</span></div>
         </div>
+        <div class="checksum-row">
+          <div class="checksum-heading"><span>INSTALLER SHA-256</span><button id="copy-sha256" type="button">Copy</button></div>
+          <code class="checksum-value" id="installer-sha256">Loading checksum…</code>
+          <div id="checksum-copy-status" aria-live="polite">Use this digest to verify the downloaded installer.</div>
+        </div>
         <p class="os-platform-note" id="platform-note">64-bit Windows 10 or Windows 11.</p>
         <div class="os-steps">
           <div class="os-step"><span class="os-step-num">1</span><span><b>Run the installer</b><small>Open the downloaded ChromaForge setup file.</small></span></div>
