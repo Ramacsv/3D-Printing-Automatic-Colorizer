@@ -1,3 +1,6 @@
+import { latestReleaseApiUrl } from './platform-routing.js';
+import { locale, t } from './site-locale.js';
+
 (() => {
   const repository = 'Ramacsv/3D-Printing-Automatic-Colorizer';
   const platform = (() => {
@@ -11,7 +14,11 @@
     windows: /\.(exe|msi)$/i,
     linux: /\.(appimage|deb|rpm)$/i
   };
-  const names = { mac: 'macOS', windows: 'Windows', linux: 'Linux' };
+  const names = {
+    mac: t('macOS', 'macOS'),
+    windows: t('Windows', 'Windows'),
+    linux: t('Linux', 'Linux')
+  };
 
   function setDownloadLink(element, asset) {
     if (!element) return;
@@ -50,7 +57,11 @@
       setDownloadLink(element, selected);
       if (element) {
         const label = element.querySelector('.download-label');
-        if (label) label.textContent = selected ? `Download for ${names[platform]}` : 'Installer coming soon';
+        if (label) {
+          label.textContent = selected
+            ? t(`Download for ${names[platform]}`, `Für ${names[platform]} herunterladen`)
+            : t('Installer coming soon', 'Installer in Kürze verfügbar');
+        }
       }
     });
 
@@ -59,37 +70,32 @@
       const asset = findAsset(os);
       setDownloadLink(element, asset);
       const detail = element.querySelector('.platform-detail');
-      if (detail && asset) detail.textContent = 'DOWNLOAD';
+      if (detail && asset) detail.textContent = t('DOWNLOAD', 'HERUNTERLADEN');
     });
 
     const status = document.getElementById('download-status');
     const note = document.getElementById('release-note');
-    const date = release.published_at ? new Date(release.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+    const date = release.published_at
+      ? new Date(release.published_at).toLocaleDateString(locale === 'de' ? 'de-DE' : undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+      : '';
     if (status) status.textContent = selected
-      ? `Version ${release.tag_name}${date ? ` · ${date}` : ''} · direct download`
-      : `The ${names[platform]} installer for ${release.tag_name} is still being prepared.`;
-    if (note) note.textContent = `Version ${release.tag_name}${date ? ` · released ${date}` : ''}. Downloads start directly from this page.`;
+      ? t(`Version ${release.tag_name}${date ? ` · ${date}` : ''} · direct download`, `Version ${release.tag_name}${date ? ` · ${date}` : ''} · direkter Download`)
+      : t(`The ${names[platform]} installer for ${release.tag_name} is still being prepared.`, `Der ${names[platform]}-Installer für ${release.tag_name} wird noch vorbereitet.`);
+    if (note) note.textContent = t(
+      `Version ${release.tag_name}${date ? ` · released ${date}` : ''}. Downloads start directly from this page.`,
+      `Version ${release.tag_name}${date ? ` · veröffentlicht am ${date}` : ''}. Der Download startet direkt auf dieser Seite.`
+    );
   }
 
-  fetch(`https://api.github.com/repos/${repository}/releases?per_page=1`, {
+  fetch(latestReleaseApiUrl(repository), {
     headers: { Accept: 'application/vnd.github+json' }
   })
     .then((response) => {
       if (!response.ok) throw new Error(`GitHub release lookup returned ${response.status}`);
       return response.json();
     })
-    .then((releases) => {
-      if (!releases.length) {
-        document.querySelectorAll('#download-nav, #download-primary, #download-bottom, [data-platform]').forEach((element) => {
-          setDownloadLink(element, null);
-        });
-        const status = document.getElementById('download-status');
-        const note = document.getElementById('release-note');
-        if (status) status.textContent = 'The first installer release is being prepared.';
-        if (note) note.textContent = 'Platform installers will download directly from this page once available.';
-        return;
-      }
-      showRelease(releases[0]);
+    .then((release) => {
+      showRelease(release);
     })
     .catch(() => {
       document.querySelectorAll('#download-nav, #download-primary, #download-bottom, [data-platform]').forEach((element) => {
@@ -97,11 +103,24 @@
       });
       const status = document.getElementById('download-status');
       const note = document.getElementById('release-note');
-      if (status) status.textContent = 'Direct installer downloads are temporarily unavailable.';
-      if (note) note.textContent = 'Direct installer downloads will appear here when published.';
+      if (status) status.textContent = t('Direct installer downloads are temporarily unavailable.', 'Direkte Installer-Downloads sind vorübergehend nicht verfügbar.');
+      if (note) note.textContent = t('Direct installer downloads will appear here when published.', 'Direkte Installer-Downloads erscheinen hier, sobald sie veröffentlicht sind.');
     });
 
   document.addEventListener('click', (event) => {
+    const download = event.target.closest('a.download-ready');
+    if (download) {
+      const thanks = document.getElementById('download-thanks');
+      if (thanks) {
+        thanks.hidden = false;
+        thanks.textContent = t('Thank you for downloading ChromaForge!', 'Vielen Dank für deinen ChromaForge-Download!');
+      }
+      const status = document.getElementById('download-status');
+      if (status) status.textContent = t(
+        'Thank you for downloading ChromaForge! Your download should begin shortly.',
+        'Vielen Dank für den Download von ChromaForge! Der Download sollte gleich beginnen.'
+      );
+    }
     const unavailable = event.target.closest('a[aria-disabled="true"]');
     if (unavailable) event.preventDefault();
   });

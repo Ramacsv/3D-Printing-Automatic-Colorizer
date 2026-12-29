@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import JSZip from 'jszip';
+import { nearestPaletteColor } from './colorize.js';
 
 function getTriangles(root) {
   root.updateMatrixWorld(true);
@@ -26,7 +27,7 @@ function getTriangles(root) {
         });
         rgb = [0, 1, 2].map((channel) => colors.reduce((total, entry) => total + entry[channel], 0) / 3);
       }
-      triangles.push({ vertices, color: rgb.map((value) => Math.max(0, Math.min(1, value))) });
+      triangles.push({ vertices, color: exportedColor(rgb, root.userData.colorPalette) });
     }
   });
   if (!triangles.length) throw new Error('There is no triangle geometry to export.');
@@ -35,6 +36,18 @@ function getTriangles(root) {
 
 function colorKey(color) {
   return color.map((value) => Math.round(value * 255)).join(',');
+}
+
+function exportedColor(linearColor, palette) {
+  const color = linearColor.map((value) => {
+    const linear = Math.max(0, Math.min(1, value));
+    if (linear === 0 || linear === 1) return linear;
+    return linear <= 0.0031308 ? linear * 12.92 : 1.055 * linear ** (1 / 2.4) - 0.055;
+  });
+  if (!palette?.length) return color;
+
+  const selected = nearestPaletteColor(color.map((value) => value * 255), palette);
+  return [1, 3, 5].map((offset) => Number.parseInt(selected.slice(offset, offset + 2), 16) / 255);
 }
 
 function rgbHex(color) {

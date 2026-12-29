@@ -11,7 +11,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='15' height='15' rx='5' fill='%23c8fa79'/%3E%3Crect x='22' y='3' width='15' height='15' rx='5' fill='%238edb75'/%3E%3Crect x='3' y='22' width='15' height='15' rx='5' fill='%23b7a3ff'/%3E%3Crect x='22' y='22' width='15' height='15' rx='5' fill='%23f5a984'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./site.css" />
     <script type="module" src="./platform-redirect.js"></script>
-    <script src="./download.js" defer></script>
+    <script type="module" src="./download.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -23,8 +23,12 @@
         <a href="#how-it-works">How it works</a>
         <a href="#features">Features</a>
         <a href="#formats">Formats</a>
+        <a href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer/releases" target="_blank" rel="noreferrer">Additional Releases <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
+      <div class="language-toggle" aria-label="Language">
+        <a href="?lang=en" data-language="en">EN</a><span>/</span><a href="?lang=de" data-language="de">DE</a>
+      </div>
       <a class="button button-small button-primary nav-download" href="#download" aria-disabled="true" id="download-nav">
         <span class="download-label">Download app</span><span aria-hidden="true">↓</span>
       </a>
@@ -184,6 +188,8 @@
           <a class="button button-primary button-large" href="#download" aria-disabled="true" id="download-bottom">
             <span class="download-label">Download for your computer</span><span class="button-icon" aria-hidden="true">↓</span>
           </a>
+          <p class="download-thanks" id="download-thanks" aria-live="polite" hidden>Thank you for downloading ChromaForge!</p>
+          <a class="button button-quiet release-link" href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer/releases" target="_blank" rel="noreferrer">Additional Releases <span aria-hidden="true">↗</span></a>
           <div class="download-platforms">
             <a href="#download" aria-disabled="true" data-platform="mac">macOS <small class="platform-detail">DMG</small></a>
             <i></i><a href="#download" aria-disabled="true" data-platform="windows">Windows <small class="platform-detail">EXE</small></a>

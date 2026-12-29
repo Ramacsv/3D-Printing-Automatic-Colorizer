@@ -5,7 +5,7 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
 import { AMFLoader } from 'three/addons/loaders/AMFLoader.js';
 import UTIF from 'utif';
-import { extractPalette, colorizeModel } from './colorize.js';
+import { extractPalette, colorizeModel, removeEdgeBackground, suggestPlanarAlignment, applyPlanarRotation } from './colorize.js';
 import { serializeModel } from './exporters.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -40,6 +40,7 @@ let currentImageUrl = null;
 let palette = [];
 let axis = 'xy';
 let currentView = 'model';
+let projectionAutoAligned = false;
 let toastTimer;
 let stepImporterPromise;
 
@@ -103,7 +104,19 @@ function fitModel(root) {
   const center = bounds.getCenter(new THREE.Vector3());
   const maxSize = Math.max(size.x, size.y, size.z, 0.1);
   controls.target.copy(center);
-  camera.position.copy(center).add(new THREE.Vector3(maxSize * 1.8, maxSize * 1.4, maxSize * 2));
+  const axes = [
+    { length: size.x, direction: new THREE.Vector3(1, 0, 0), up: new THREE.Vector3(0, 1, 0) },
+    { length: size.y, direction: new THREE.Vector3(0, 1, 0), up: new THREE.Vector3(0, 0, 1) },
+    { length: size.z, direction: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0) }
+  ];
+  const thinnestAxis = axes.reduce((thin, axis) => axis.length < thin.length ? axis : thin);
+  if (thinnestAxis.length < maxSize * 0.18) {
+    camera.up.copy(thinnestAxis.up);
+    camera.position.copy(center).addScaledVector(thinnestAxis.direction, maxSize * 2.2);
+  } else {
+    camera.up.set(0, 1, 0);
+    camera.position.copy(center).add(new THREE.Vector3(maxSize * 1.8, maxSize * 1.4, maxSize * 2));
+  }
   camera.near = Math.max(maxSize / 1000, 0.001);
   camera.far = maxSize * 100;
   camera.updateProjectionMatrix();
@@ -162,6 +175,7 @@ async function openModel(file) {
     model = parsed;
     originalModel = parsed.clone(true);
     modelFile = file;
+    projectionAutoAligned = false;
     scene.add(model);
     fitModel(model);
     $('#empty-state').hidden = true;
@@ -220,13 +234,14 @@ async function openImage(file) {
   setStatus(`Analyzing ${file.name}…`);
   try {
     const decoded = await decodeImage(file);
-    imageData = decoded;
+    imageData = { ...decoded, colorData: removeEdgeBackground(decoded) };
+    projectionAutoAligned = false;
     if (currentImageUrl) URL.revokeObjectURL(currentImageUrl);
     currentImageUrl = URL.createObjectURL(await createImageBlob(decoded));
     $('#reference-image').src = currentImageUrl;
     $('#image-file-name').textContent = file.name;
     $('#image-file-meta').textContent = `${decoded.width} × ${decoded.height} px`;
-    palette = extractPalette(decoded.data, Number($('#filament-count').value));
+    palette = extractPalette(imageData.colorData, Number($('#filament-count').value));
     renderPalette();
     $('#reset-colors').disabled = !model;
     $('#export-button').disabled = !model;
@@ -260,7 +275,28 @@ function renderPalette() {
 function applyColorization() {
   if (!model || !imageData) return;
   try {
-    colorizeModel(model, imageData, mappingControls());
+    const settings = mappingControls();
+    if (!projectionAutoAligned && settings.mode !== 'triplanar') {
+      projectionAutoAligned = true;
+      const alignment = suggestPlanarAlignment(model, imageData, settings.axis);
+      if (alignment) {
+        applyPlanarRotation(model, alignment.rotation, settings.axis);
+        fitModel(model);
+        settings.rotation = Number(alignment.rotation.toFixed(0));
+        settings.scale = Number(alignment.scale.toFixed(2));
+        settings.offsetX = Number(alignment.offsetX.toFixed(0));
+        settings.offsetY = Number(alignment.offsetY.toFixed(0));
+        $('#rotation').value = String(settings.rotation);
+        $('#rotation-value').textContent = `${settings.rotation}°`;
+        $('#scale').value = String(settings.scale);
+        $('#scale-value').textContent = `${settings.scale.toFixed(2)}×`;
+        $('#offset-x').value = String(settings.offsetX);
+        $('#offset-x-value').textContent = `${settings.offsetX}%`;
+        $('#offset-y').value = String(settings.offsetY);
+        $('#offset-y-value').textContent = `${settings.offsetY}%`;
+      }
+    }
+    colorizeModel(model, imageData, settings);
     $('#reference-preview').hidden = true;
     setStatus('Colorization updated');
   } catch (error) {
@@ -271,7 +307,7 @@ function applyColorization() {
 
 function updatePaletteAndColorize() {
   if (imageData) {
-    palette = extractPalette(imageData.data, Number($('#filament-count').value));
+    palette = extractPalette(imageData.colorData, Number($('#filament-count').value));
     renderPalette();
   }
   applyColorization();
@@ -351,6 +387,7 @@ $('#reset-colors').addEventListener('click', () => {
   scene.remove(model);
   dispose(model);
   model = originalModel.clone(true);
+  projectionAutoAligned = false;
   scene.add(model);
   if (imageData) applyColorization();
   setStatus('Colorization reset');

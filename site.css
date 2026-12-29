@@ -33,6 +33,8 @@ a { color: inherit; text-decoration: none; }
 .main-nav a { transition: color .15s; }
 .main-nav a:hover, .site-footer a:hover { color: var(--acid); }
 .main-nav a span { color: var(--acid); }
+.language-toggle { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; color: #62645b; font: 9px var(--mono); }
+.language-toggle a { color: #a7a99f; }.language-toggle a:hover, .language-toggle a[aria-current="true"] { color: var(--acid); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; border-radius: 7px; font-size: 12px; font-weight: 700; transition: transform .2s, filter .2s, background .2s; }
 .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .button-primary { background: var(--acid); color: #17200d; }
@@ -177,6 +179,8 @@ a { color: inherit; text-decoration: none; }
 .download-content h2 { margin: 18px 0 11px; font: 600 clamp(42px, 5.1vw, 64px)/1.04 var(--display); letter-spacing: -.065em; }.download-content h2 span { color: var(--acid); }
 .download-content > p:not(.release-note) { margin: 0 0 24px; color: #97998f; font-size: 11px; }
 .download-content > .button { min-width: 240px; }
+.download-thanks { margin: 12px 0 0; color: var(--acid); font-size: 10px; }
+.release-link { margin-top: 13px; font-size: 10px; }
 .download-platforms { display: flex; justify-content: center; align-items: center; gap: 13px; margin-top: 20px; }.download-platforms a { color: #a3a59b; font-size: 8px; transition: color .15s; }.download-platforms a:hover { color: var(--acid); }.download-platforms i { width: 2px; height: 2px; border-radius: 50%; background: #57594f; }.download-platforms small { margin-left: 4px; color: #6e7067; font: 6px var(--mono); }
 .download-platforms a[aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
 .button[aria-disabled="true"] { opacity: .68; cursor: not-allowed; }

@@ -1,4 +1,5 @@
-import { appImageCommand, detectPlatform, sha256Hex } from './platform-routing.js';
+import { appImageCommand, checksumFromManifest, detectPlatform, latestReleaseApiUrl, sha256Hex } from './platform-routing.js';
+import { t } from './site-locale.js';
 
 const repository = 'Ramacsv/3D-Printing-Automatic-Colorizer';
 const currentPlatform = detectPlatform(
@@ -12,9 +13,9 @@ const patterns = {
   linux: /\.AppImage$/i
 };
 const labels = {
-  mac: 'macOS universal DMG',
-  windows: 'Windows 64-bit installer',
-  linux: 'Linux AppImage'
+  mac: t('macOS universal DMG', 'universeller macOS-DMG'),
+  windows: t('Windows 64-bit installer', 'Windows-64-Bit-Installer'),
+  linux: t('Linux AppImage', 'Linux-AppImage')
 };
 
 function setUnavailable() {
@@ -24,13 +25,13 @@ function setUnavailable() {
     button.removeAttribute('href');
   }
   const status = document.querySelector('#release-status');
-  if (status) status.textContent = 'Could not load the latest installer. Please try again in a moment.';
+  if (status) status.textContent = t('Could not load the latest installer. Please try again in a moment.', 'Der neueste Installer konnte nicht geladen werden. Bitte versuche es gleich erneut.');
   const checksum = document.querySelector('#installer-sha256');
-  if (checksum) checksum.textContent = 'SHA-256 unavailable';
+  if (checksum) checksum.textContent = t('SHA-256 unavailable', 'SHA-256 nicht verfügbar');
 }
 
 async function loadInstaller() {
-  const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
+  const response = await fetch(latestReleaseApiUrl(repository), {
     headers: { Accept: 'application/vnd.github+json' }
   });
   if (!response.ok) throw new Error(`Release lookup failed: ${response.status}`);
@@ -46,10 +47,27 @@ async function loadInstaller() {
   const version = document.querySelector('#release-version');
   if (version) version.textContent = `${release.tag_name} · ${labels[expectedPlatform]}`;
   const status = document.querySelector('#release-status');
-  if (status) status.textContent = `Ready to download ${asset.name} (${(asset.size / 1048576).toFixed(0)} MB).`;
+  if (status) status.textContent = t(
+    `Ready to download ${asset.name} (${(asset.size / 1048576).toFixed(0)} MB).`,
+    `Download von ${asset.name} bereit (${(asset.size / 1048576).toFixed(0)} MB).`
+  );
 
   const checksum = document.querySelector('#installer-sha256');
-  if (checksum) checksum.textContent = sha256Hex(asset.digest) || 'SHA-256 unavailable';
+  let checksumValue = sha256Hex(asset.digest);
+  if (!checksumValue) {
+    const manifestAsset = release.assets.find(({ name }) => name === 'SHA256SUMS.txt');
+    if (manifestAsset) {
+      try {
+        const manifestResponse = await fetch(manifestAsset.browser_download_url);
+        if (manifestResponse.ok) {
+          checksumValue = checksumFromManifest(await manifestResponse.text(), asset.name);
+        }
+      } catch {
+        // The installer remains available if checksum metadata cannot be fetched.
+      }
+    }
+  }
+  if (checksum) checksum.textContent = checksumValue || t('SHA-256 unavailable', 'SHA-256 nicht verfügbar');
 
   const command = document.querySelector('#linux-command');
   if (command && expectedPlatform === 'linux') {
@@ -58,7 +76,10 @@ async function loadInstaller() {
 
   if (currentPlatform !== expectedPlatform) {
     const note = document.querySelector('#platform-note');
-    if (note) note.textContent = `You are viewing the ${labels[expectedPlatform]} for ${expectedPlatform === 'mac' ? 'macOS' : expectedPlatform === 'windows' ? 'Windows' : 'Linux'}. Your detected device is ${currentPlatform}.`;
+    if (note) note.textContent = t(
+      `You are viewing the ${labels[expectedPlatform]} for ${expectedPlatform === 'mac' ? 'macOS' : expectedPlatform === 'windows' ? 'Windows' : 'Linux'}. Your detected device is ${currentPlatform}.`,
+      `Du siehst den ${labels[expectedPlatform]} für ${expectedPlatform === 'mac' ? 'macOS' : expectedPlatform === 'windows' ? 'Windows' : 'Linux'}. Dein erkanntes Gerät ist ${currentPlatform}.`
+    );
   }
 }
 
@@ -90,6 +111,18 @@ document.querySelector('#copy-sha256')?.addEventListener('click', async () => {
 
 document.querySelector('#download-installer')?.addEventListener('click', (event) => {
   if (event.currentTarget.getAttribute('aria-disabled') === 'true') event.preventDefault();
+  else {
+    const thanks = document.querySelector('#download-thanks');
+    if (thanks) {
+      thanks.hidden = false;
+      thanks.textContent = t('Thank you for downloading ChromaForge!', 'Vielen Dank für deinen ChromaForge-Download!');
+    }
+    const status = document.querySelector('#release-status');
+    if (status) status.textContent = t(
+      'Thank you for downloading ChromaForge! Your download should begin shortly.',
+      'Vielen Dank für den Download von ChromaForge! Der Download sollte gleich beginnen.'
+    );
+  }
 });
 
 loadInstaller().catch((error) => {

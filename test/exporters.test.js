@@ -25,6 +25,20 @@ test('OBJ export preserves per-vertex color and transformed coordinates', () => 
   assert.match(output, /f 1 2 3/);
 });
 
+test('exports convert linear vertex colors to sRGB and constrain them to the filament palette', () => {
+  const root = triangle();
+  root.userData.colorPalette = ['#00ff00'];
+  const output = new TextDecoder().decode(exportOBJ(root));
+  assert.match(output, /v 0\.000000 0\.000000 0\.000000 0\.0000 1\.0000 0\.0000/);
+});
+
+test('exports snap colors using perceptual distance rather than raw RGB distance', () => {
+  const root = triangle();
+  root.userData.colorPalette = ['#00ff00', '#0000ff'];
+  const output = new TextDecoder().decode(exportOBJ(root));
+  assert.match(output, /v 0\.000000 0\.000000 0\.000000 0\.0000 1\.0000 0\.0000/);
+});
+
 test('3MF export is a package with embedded base-material colors', async () => {
   const archive = await JSZip.loadAsync(await export3MF(triangle()));
   const model = await archive.file('3D/3dmodel.model').async('string');

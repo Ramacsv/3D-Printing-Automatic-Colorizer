@@ -1,6 +1,6 @@
 {
   "name": "chroma-forge",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "Offline image-guided colorization for 3D printing models",
   "main": "electron/main.cjs",
   "type": "module",
