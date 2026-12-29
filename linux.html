@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10110e" />
+    <meta name="description" content="Download and run ChromaForge as a portable Linux AppImage." />
+    <title>ChromaForge for Linux</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='15' height='15' rx='5' fill='%23c8fa79'/%3E%3Crect x='22' y='3' width='15' height='15' rx='5' fill='%238edb75'/%3E%3Crect x='3' y='22' width='15' height='15' rx='5' fill='%23b7a3ff'/%3E%3Crect x='22' y='22' width='15' height='15' rx='5' fill='%23f5a984'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./site.css" />
+    <link rel="stylesheet" href="./os-pages.css" />
+    <script type="module" src="./os-download.js"></script>
+  </head>
+  <body data-platform="linux">
+    <header class="site-header">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>chroma<span class="brand-light">forge</span></span></a>
+      <nav class="main-nav" aria-label="Platform pages"><a href="./mac.html">macOS</a><a href="./windows.html">Windows</a><a href="./linux.html">Linux</a><a href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+      <a class="button button-small button-primary nav-download" href="#download-installer">Linux download <span>↓</span></a>
+    </header>
+    <main class="os-main">
+      <section class="os-card">
+        <a class="os-back" href="./index.html">← ChromaForge home</a>
+        <div class="os-kicker"><i></i> PORTABLE LINUX APPIMAGE</div>
+        <h1>Colorful prints.<br /><span>Made on Linux.</span></h1>
+        <p class="os-description">One portable AppImage for most x86_64 Linux distributions. Download it and run it directly, or use the terminal command below.</p>
+        <div class="os-actions" id="download">
+          <a class="button button-primary os-download" id="download-installer" href="#" aria-disabled="true">Download Linux AppImage <span class="button-icon">↓</span></a>
+          <div class="os-release"><strong id="release-version">Finding the latest version…</strong><span id="release-status" aria-live="polite">Checking the Linux AppImage.</span></div>
+        </div>
+        <p class="os-platform-note" id="platform-note">x86_64 Linux · no installer or root access required.</p>
+        <div class="linux-command-wrap">
+          <div class="linux-command-label"><span>DOWNLOAD AND RUN IN TERMINAL</span><button id="copy-command" type="button">Copy command</button></div>
+          <code id="linux-command">Loading the latest AppImage download command…</code>
+          <div id="copy-status" aria-live="polite">The command fetches the latest AppImage, makes it executable, and launches it.</div>
+        </div>
+        <div class="os-steps">
+          <div class="os-step"><span class="os-step-num">1</span><span><b>Download</b><small>Save the AppImage or run the command above.</small></span></div>
+          <div class="os-step"><span class="os-step-num">2</span><span><b>Make executable</b><small>The terminal command applies the execute permission.</small></span></div>
+          <div class="os-step"><span class="os-step-num">3</span><span><b>Launch</b><small>Run the file. No system install is needed.</small></span></div>
+        </div>
+        <div class="os-tip"><b>FUSE note:</b> AppImages may need FUSE 2 compatibility libraries on some distributions. If the file does not start, install your distribution’s FUSE 2 package, or run the AppImage with <code>--appimage-extract-and-run</code>.</div>
+        <nav class="os-switch" aria-label="Choose another platform"><a href="./mac.html">macOS</a><a href="./windows.html">Windows</a><a href="./linux.html">Linux</a></nav>
+      </section>
+    </main>
+    <footer class="os-footer"><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>chroma<span class="brand-light">forge</span></span></a><span>Free &amp; open source · MIT license</span><a href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer">Source code ↗</a></footer>
+  </body>
+</html>

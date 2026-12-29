@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10110e" />
+    <meta name="description" content="Download ChromaForge for macOS. Universal installer for Apple silicon and Intel Macs." />
+    <title>ChromaForge for macOS</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='15' height='15' rx='5' fill='%23c8fa79'/%3E%3Crect x='22' y='3' width='15' height='15' rx='5' fill='%238edb75'/%3E%3Crect x='3' y='22' width='15' height='15' rx='5' fill='%23b7a3ff'/%3E%3Crect x='22' y='22' width='15' height='15' rx='5' fill='%23f5a984'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./site.css" />
+    <link rel="stylesheet" href="./os-pages.css" />
+    <script type="module" src="./os-download.js"></script>
+  </head>
+  <body data-platform="mac">
+    <header class="site-header">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>chroma<span class="brand-light">forge</span></span></a>
+      <nav class="main-nav" aria-label="Platform pages"><a href="./mac.html">macOS</a><a href="./windows.html">Windows</a><a href="./linux.html">Linux</a><a href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+      <a class="button button-small button-primary nav-download" href="#download-installer">macOS download <span>↓</span></a>
+    </header>
+    <main class="os-main">
+      <section class="os-card">
+        <a class="os-back" href="./index.html">← ChromaForge home</a>
+        <div class="os-kicker"><i></i> DOWNLOAD FOR MACOS</div>
+        <h1>Colorful prints.<br /><span>Made on Mac.</span></h1>
+        <p class="os-description">Get the universal ChromaForge app for Apple silicon and Intel Macs. Your models and reference images stay on your computer.</p>
+        <div class="os-actions" id="download">
+          <a class="button button-primary os-download" id="download-installer" href="#" aria-disabled="true">Download for macOS <span class="button-icon">↓</span></a>
+          <div class="os-release"><strong id="release-version">Finding the latest version…</strong><span id="release-status" aria-live="polite">Checking the macOS installer.</span></div>
+        </div>
+        <p class="os-platform-note" id="platform-note">Universal DMG supports Apple silicon and Intel Macs.</p>
+        <div class="os-steps">
+          <div class="os-step"><span class="os-step-num">1</span><span><b>Open the DMG</b><small>Double-click the downloaded disk image.</small></span></div>
+          <div class="os-step"><span class="os-step-num">2</span><span><b>Move to Applications</b><small>Drag ChromaForge into your Applications folder.</small></span></div>
+          <div class="os-step"><span class="os-step-num">3</span><span><b>Open the app</b><small>Use Finder → Applications → ChromaForge.</small></span></div>
+        </div>
+        <div class="os-tip"><b>First launch:</b> macOS may say it cannot verify the developer because this build is not Apple-notarized. If you trust this download, Control-click the app in Applications, choose <b>Open</b>, then confirm. You may need to approve it under System Settings → Privacy &amp; Security.</div>
+        <nav class="os-switch" aria-label="Choose another platform"><a href="./mac.html">macOS</a><a href="./windows.html">Windows</a><a href="./linux.html">Linux</a></nav>
+      </section>
+    </main>
+    <footer class="os-footer"><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>chroma<span class="brand-light">forge</span></span></a><span>Free &amp; open source · MIT license</span><a href="https://github.com/Ramacsv/3D-Printing-Automatic-Colorizer">Source code ↗</a></footer>
+  </body>
+</html>

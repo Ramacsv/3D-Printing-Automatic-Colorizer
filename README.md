@@ -2,7 +2,7 @@
 
 ChromaForge is a free, open-source desktop tool for mapping a 2D reference image onto a 3D printing model. Import and colorization happen locally; files are not uploaded.
 
-The repository root also contains the public product website. Its download links resolve to the latest platform installer attached to a GitHub release.
+The repository root also contains the public product website. The homepage routes visitors to dedicated macOS, Windows, and Linux download pages. Those pages resolve their direct download buttons to the latest platform installer attached to a GitHub release.
 
 ## Features
 
@@ -64,7 +64,7 @@ Build each native installer on its target OS (macOS signing/notarization is not 
 
 To publish installers, push a version tag such as `v1.0.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux and attaches the installers to that release. The website automatically links visitors to the matching installer when the release is available.
 
-The GitHub Pages website is `index.html` at the repository root. `site.css` and `download.js` provide the responsive presentation and platform-aware direct installer links; visitors download the matching asset without landing on the GitHub Releases page.
+The GitHub Pages website is `index.html` at the repository root. `platform-redirect.js` detects the visitor OS and sends them to `mac.html`, `windows.html`, or `linux.html`. Linux offers the portable AppImage and a generated command to download, mark executable, and launch it. `site.css` and `os-pages.css` style the responsive pages; `os-download.js` resolves each direct installer URL from the latest release.
 
 ## Workflow
 

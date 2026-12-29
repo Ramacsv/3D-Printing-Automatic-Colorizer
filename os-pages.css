@@ -1,0 +1,44 @@
+.os-main { min-height: calc(100vh - 163px); padding: 66px 24px 80px; display: grid; place-items: center; }
+.os-card { width: min(100%, 840px); position: relative; overflow: hidden; padding: clamp(27px, 6vw, 58px); border: 1px solid var(--line); border-radius: 15px; background: radial-gradient(ellipse at 82% 4%, #c7fa7910, transparent 40%), linear-gradient(150deg,#191a15,#13140f); }
+.os-card::after { content: ''; pointer-events: none; position: absolute; width: 360px; height: 360px; top: -190px; right: -120px; border: 1px solid #c7fa7918; border-radius: 50%; }
+.os-back { display: inline-flex; gap: 8px; align-items: center; color: #a4a69b; font-size: 11px; }
+.os-back:hover { color: var(--acid); }
+.os-kicker { display: flex; align-items: center; gap: 8px; margin-top: 40px; color: var(--acid); font: 9px var(--mono); letter-spacing: .1em; }
+.os-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px #c7fa7980; }
+.os-card h1 { margin: 17px 0 12px; font: 600 clamp(43px, 8vw, 70px)/1.02 var(--display); letter-spacing: -.07em; }
+.os-card h1 span { color: var(--acid); }
+.os-description { max-width: 550px; margin: 0; color: #a2a49a; font-size: 13px; line-height: 1.8; }
+.os-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 27px; }
+.os-download { min-height: 49px; padding: 0 18px; }
+.os-download[aria-disabled="true"] { opacity: .5; cursor: wait; pointer-events: none; }
+.os-release { display: flex; flex-direction: column; gap: 5px; color: #8d8f85; font-size: 9px; }
+.os-release strong { color: #d3d4cc; font: 9px var(--mono); }
+.os-platform-note { margin: 13px 0 0; color: #808278; font-size: 10px; }
+.os-steps { margin-top: 39px; padding-top: 25px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+.os-step { display: flex; align-items: start; gap: 10px; }
+.os-step-num { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; border: 1px solid #45483a; border-radius: 6px; color: var(--acid); font: 9px var(--mono); }
+.os-step b { display: block; color: #d7d8d0; font-size: 10px; font-weight: 600; }
+.os-step small { display: block; margin-top: 5px; color: #82847a; font-size: 9px; line-height: 1.6; }
+.os-tip { margin-top: 24px; padding: 13px 15px; border: 1px solid #3c3b30; border-radius: 7px; color: #9c9e93; background: #22221b; font-size: 10px; line-height: 1.7; }
+.os-tip b { color: #d8c184; }
+.linux-command-wrap { position: relative; margin-top: 24px; padding: 17px; border: 1px solid #37392f; border-radius: 8px; background: #10110e; }
+.linux-command-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 11px; color: #93958a; font: 8px var(--mono); letter-spacing: .08em; }
+.linux-command-label button { border: 1px solid #42443a; border-radius: 5px; padding: 6px 9px; color: #d8d9d1; background: #20211b; font: 9px var(--sans); cursor: pointer; }
+.linux-command-label button:hover { border-color: var(--acid); }
+.linux-command-wrap code { display: block; overflow-wrap: anywhere; color: #c7fa79; font: 10px/1.8 var(--mono); }
+#copy-status { margin-top: 8px; color: #888a80; font-size: 9px; }
+.os-switch { display: flex; justify-content: center; gap: 18px; margin-top: 24px; color: #898b81; font-size: 10px; }
+.os-switch a:hover { color: var(--acid); }
+.os-footer { min-height: 87px; padding: 18px clamp(20px,5vw,80px); border-top: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #77796f; font-size: 9px; }
+.os-footer a:hover { color: var(--acid); }
+@media (max-width: 650px) {
+  .os-main { min-height: calc(100vh - 140px); padding: 32px 15px 48px; }
+  .os-kicker { margin-top: 33px; }
+  .os-card h1 { font-size: 48px; }
+  .os-description { font-size: 11px; }
+  .os-actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .os-steps { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+  .linux-command-wrap { padding: 13px; }
+  .linux-command-wrap code { font-size: 8px; }
+  .os-footer { flex-wrap: wrap; }
+}
