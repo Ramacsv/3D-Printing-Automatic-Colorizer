@@ -64,7 +64,7 @@ Build each native installer on its target OS (macOS signing/notarization is not 
 
 To publish installers, push a version tag such as `v1.0.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux and attaches the installers to that release. The website automatically links visitors to the matching installer when the release is available.
 
-The GitHub Pages website is `index.html` at the repository root. `platform-redirect.js` detects the visitor OS and sends them to `mac.html`, `windows.html`, or `linux.html`. Linux offers the portable AppImage and a generated command to download, mark executable, and launch it. `site.css` and `os-pages.css` style the responsive pages; `os-download.js` resolves each direct installer URL from the latest release.
+The GitHub Pages website is `index.html` at the repository root. `platform-redirect.js` detects the visitor OS and sends them to `mac.html`, `windows.html`, or `linux.html`. The macOS DMG opens with the app and an Applications shortcut for drag-and-drop installation. Linux offers the portable AppImage and a generated command to download, mark executable, and launch it. `site.css` and `os-pages.css` style the responsive pages; `os-download.js` resolves each direct installer URL from the latest release.
 
 ## Workflow
 

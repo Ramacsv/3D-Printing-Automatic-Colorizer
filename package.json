@@ -1,6 +1,6 @@
 {
   "name": "chroma-forge",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Offline image-guided colorization for 3D printing models",
   "main": "electron/main.cjs",
   "type": "module",
@@ -42,6 +42,21 @@
       "category": "public.app-category.graphics-design",
       "target": [
         "dmg"
+      ]
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 140,
+          "y": 180,
+          "type": "file"
+        },
+        {
+          "x": 420,
+          "y": 180,
+          "type": "link",
+          "path": "/Applications"
+        }
       ]
     },
     "win": {

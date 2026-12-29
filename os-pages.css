@@ -26,6 +26,7 @@
 .linux-command-label button { border: 1px solid #42443a; border-radius: 5px; padding: 6px 9px; color: #d8d9d1; background: #20211b; font: 9px var(--sans); cursor: pointer; }
 .linux-command-label button:hover { border-color: var(--acid); }
 .linux-command-wrap code { display: block; overflow-wrap: anywhere; color: #c7fa79; font: 10px/1.8 var(--mono); }
+.mac-command-wrap { margin-top: 20px; }
 #copy-status { margin-top: 8px; color: #888a80; font-size: 9px; }
 .os-switch { display: flex; justify-content: center; gap: 18px; margin-top: 24px; color: #898b81; font-size: 10px; }
 .os-switch a:hover { color: var(--acid); }
