@@ -57,7 +57,7 @@ To run focused unit tests and create platform installers:
 npm test
 npm run package:linux     # Portable AppImage
 npm run package:windows   # NSIS installer
-npm run package:mac       # dmg
+npm run package:mac       # Universal macOS dmg (Apple silicon + Intel)
 ```
 
 Build each native installer on its target OS (macOS signing/notarization is not configured). Electron Builder's host and packaging requirements apply.

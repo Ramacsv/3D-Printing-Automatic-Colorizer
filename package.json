@@ -1,6 +1,6 @@
 {
   "name": "chroma-forge",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Offline image-guided colorization for 3D printing models",
   "main": "electron/main.cjs",
   "type": "module",
@@ -11,7 +11,7 @@
     "test": "node --test",
     "package:linux": "npm run build && electron-builder --linux AppImage --publish never",
     "package:windows": "npm run build && electron-builder --win nsis --publish never",
-    "package:mac": "npm run build && electron-builder --mac dmg --publish never"
+    "package:mac": "npm run build && electron-builder --mac dmg --universal --publish never"
   },
   "dependencies": {
     "heic2any": "0.0.4",
