@@ -11,6 +11,7 @@ The repository root also contains the public product website, available in Engli
 - Reference image input: JPEG, PNG, SVG, TIFF, HEIF/HEIC, and WebP.
 - Planar and tri-planar projection, automatic alignment that rotates star-like models to match the reference silhouette, rotation, scale, offsets, and a perceptually matched 2–16 color palette (12 by default) that filters photo shadows and highlights when choosing filament colors.
 - Interactive Three.js viewport with orbit/zoom, dark/light themes, drag and drop, and native save dialog.
+- Desktop interface in English, German, French, Simplified Chinese, Spanish, Japanese, and Korean. The app detects the system language on first launch when supported, and remembers the selected language.
 - Export as 3MF, OBJ, AMF, or STL. STL has no standard color support and is exported as geometry only with a warning.
 
 ## Tech stack and layout
@@ -25,6 +26,7 @@ chroma-forge/
 ├── src/
 │   ├── colorize.js       # Projection and palette quantization
 │   ├── exporters.js      # 3MF, OBJ, AMF, and STL serializers
+│   ├── i18n.js           # Desktop UI translations and language preference
 │   ├── index.html        # Desktop UI
 │   ├── renderer.js       # Import, preview, UI interactions
 │   └── styles.css
@@ -62,7 +64,7 @@ npm run package:mac       # Universal macOS dmg (Apple silicon + Intel)
 
 Build each native installer on its target OS (macOS signing/notarization is not configured). Electron Builder's host and packaging requirements apply.
 
-To publish installers, push a version tag such as `v2.0.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux, attaches the installers and `SHA256SUMS.txt`, and publishes that release. The website automatically links visitors to the matching installer from the latest published release.
+To publish installers, push a version tag such as `v2.1.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux, attaches the installers and `SHA256SUMS.txt`, and publishes that release. The website automatically links visitors to the matching installer from the latest published release.
 
 The GitHub Pages website is `index.html` at the repository root. `platform-redirect.js` detects the visitor OS and sends them to `mac.html`, `windows.html`, or `linux.html`. The language selector offers English, German, French, Simplified Chinese, Spanish, Japanese, and Korean, and can detect the browser language automatically. Downloads show a thank-you confirmation. Each platform page displays the matching direct installer and its GitHub-provided SHA-256 digest. The macOS DMG opens with the app and an Applications shortcut for drag-and-drop installation. Linux offers the portable AppImage and a generated command to download, mark executable, and launch it. `site.css` and `os-pages.css` style the responsive pages; `os-download.js` resolves each installer URL and digest from the latest release.
 

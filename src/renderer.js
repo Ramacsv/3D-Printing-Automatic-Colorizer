@@ -7,6 +7,7 @@ import { AMFLoader } from 'three/addons/loaders/AMFLoader.js';
 import UTIF from 'utif';
 import { extractPalette, colorizeModel, removeEdgeBackground, suggestPlanarAlignment, applyPlanarRotation } from './colorize.js';
 import { serializeModel } from './exporters.js';
+import { locale, t } from './i18n.js';
 
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('#three-canvas');
@@ -43,6 +44,16 @@ let currentView = 'model';
 let projectionAutoAligned = false;
 let toastTimer;
 let stepImporterPromise;
+let activeToast = null;
+let activeStatus = { message: 'Ready when you are', values: {} };
+
+function localizeMessage(message) {
+  const unsupportedFormat = message.match(/^Unsupported model format: \.(.+)$/);
+  if (unsupportedFormat) {
+    return t('Unsupported model format: .{extension}', { extension: unsupportedFormat[1] });
+  }
+  return t(message);
+}
 
 const mappingControls = () => ({
   mode: $('#mapping-mode').value,
@@ -71,17 +82,27 @@ function animate() {
 animate();
 
 function toast(message, error = false) {
+  activeToast = { message, error };
   const element = $('#toast');
-  element.textContent = message;
+  element.textContent = localizeMessage(message);
   element.classList.toggle('error', error);
   element.classList.add('visible');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => element.classList.remove('visible'), 3600);
 }
 
-function setStatus(message) {
-  $('#status-text').textContent = message;
+function setStatus(message, values = {}) {
+  activeStatus = { message, values };
+  $('#status-text').textContent = t(message, values);
 }
+
+window.addEventListener('localechange', () => {
+  $('#status-text').textContent = t(activeStatus.message, activeStatus.values);
+  $('#filament-value').textContent = t('{count} colors', { count: $('#filament-count').value });
+  if (activeToast) $('#toast').textContent = localizeMessage(activeToast.message);
+});
+setStatus('Ready when you are');
+$('#filament-value').textContent = t('{count} colors', { count: $('#filament-count').value });
 
 function setLoading(loading) {
   $('#loading-state').hidden = !loading;
@@ -123,6 +144,7 @@ function fitModel(root) {
   controls.update();
   const formatDimension = (value) => `${value.toFixed(value >= 100 ? 0 : 1)} mm`;
   $('#model-dimensions').textContent = `${formatDimension(size.x)} × ${formatDimension(size.y)} × ${formatDimension(size.z)}`;
+  $('#model-dimensions').removeAttribute('data-i18n');
 }
 
 async function loadStep(file) {
@@ -165,7 +187,7 @@ async function parseModel(file) {
 async function openModel(file) {
   if (!file) return;
   setLoading(true);
-  setStatus(`Loading ${file.name}…`);
+  setStatus('Loading {filename}…', { filename: file.name });
   try {
     const parsed = await parseModel(file);
     if (model) {
@@ -180,8 +202,10 @@ async function openModel(file) {
     fitModel(model);
     $('#empty-state').hidden = true;
     $('#model-file-name').textContent = file.name;
+    $('#model-file-name').removeAttribute('data-i18n');
     $('#model-file-meta').textContent = `${(file.size / 1048576).toFixed(2)} MB · ${file.name.split('.').pop().toUpperCase()}`;
     $('#project-title').textContent = file.name.replace(/\.[^.]+$/, '');
+    $('#project-title').removeAttribute('data-i18n');
     $('#export-button').disabled = false;
     $('#reset-colors').disabled = !imageData;
     setStatus('Model loaded — add a reference image');
@@ -231,7 +255,7 @@ async function bitmapFromPixels(data, width, height) {
 
 async function openImage(file) {
   if (!file) return;
-  setStatus(`Analyzing ${file.name}…`);
+  setStatus('Analyzing {filename}…', { filename: file.name });
   try {
     const decoded = await decodeImage(file);
     imageData = { ...decoded, colorData: removeEdgeBackground(decoded) };
@@ -240,6 +264,7 @@ async function openImage(file) {
     currentImageUrl = URL.createObjectURL(await createImageBlob(decoded));
     $('#reference-image').src = currentImageUrl;
     $('#image-file-name').textContent = file.name;
+    $('#image-file-name').removeAttribute('data-i18n');
     $('#image-file-meta').textContent = `${decoded.width} × ${decoded.height} px`;
     palette = extractPalette(imageData.colorData, Number($('#filament-count').value));
     renderPalette();
@@ -325,12 +350,12 @@ async function exportModel() {
   try {
     setStatus('Preparing export…');
     const data = await serializeModel(model, format);
-    const result = await window.chromaForge.saveFile({ defaultPath: exportName(), data });
+    const result = await window.chromaForge.saveFile({ defaultPath: exportName(), data, locale });
     if (result.canceled) {
       setStatus('Export canceled');
       return;
     }
-    setStatus(`Exported ${result.filePath.split(/[\\/]/).pop()}`);
+    setStatus('Exported {filename}', { filename: result.filePath.split(/[\\/]/).pop() });
     toast('Model exported successfully.');
   } catch (error) {
     toast(error.message || 'Export failed.', true);
@@ -378,7 +403,7 @@ for (const id of ['rotation', 'scale', 'offset-x', 'offset-y']) {
   });
 }
 $('#filament-count').addEventListener('input', (event) => {
-  $('#filament-value').textContent = `${event.target.value} colors`;
+  $('#filament-value').textContent = t('{count} colors', { count: event.target.value });
   updatePaletteAndColorize();
 });
 $('#fit-view').addEventListener('click', () => model && fitModel(model));

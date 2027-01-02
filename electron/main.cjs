@@ -27,11 +27,22 @@ function createWindow() {
   }
 }
 
-ipcMain.handle('save-colorized-file', async (_event, { defaultPath, data }) => {
+const exportDialogLabels = {
+  en: { title: 'Export colorized model', filter: '3D model' },
+  de: { title: 'Koloriertes Modell exportieren', filter: '3D-Modell' },
+  fr: { title: 'Exporter le modèle colorisé', filter: 'Modèle 3D' },
+  zh: { title: '导出已着色模型', filter: '3D 模型' },
+  es: { title: 'Exportar modelo coloreado', filter: 'Modelo 3D' },
+  ja: { title: 'カラー化したモデルを書き出す', filter: '3Dモデル' },
+  ko: { title: '색칠된 모델 내보내기', filter: '3D 모델' }
+};
+
+ipcMain.handle('save-colorized-file', async (_event, { defaultPath, data, locale }) => {
+  const labels = exportDialogLabels[locale] || exportDialogLabels.en;
   const result = await dialog.showSaveDialog({
-    title: 'Export colorized model',
+    title: labels.title,
     defaultPath,
-    filters: [{ name: '3D model', extensions: [path.extname(defaultPath).slice(1)] }]
+    filters: [{ name: labels.filter, extensions: [path.extname(defaultPath).slice(1)] }]
   });
   if (result.canceled || !result.filePath) return { canceled: true };
 
