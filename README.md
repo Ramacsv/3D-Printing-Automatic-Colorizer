@@ -2,7 +2,7 @@
 
 ChromaForge is a free, open-source desktop tool for mapping a 2D reference image onto a 3D printing model. Import and colorization happen locally; files are not uploaded.
 
-The repository root also contains the public product website, available in English and German. The homepage routes visitors to dedicated macOS, Windows, and Linux download pages. Direct download buttons always resolve to the latest published platform installer; the Additional Releases link opens the release archive.
+The repository root also contains the public product website, available in English, German, French, Simplified Chinese, Spanish, Japanese, and Korean. The homepage routes visitors to dedicated macOS, Windows, and Linux download pages. Direct download buttons always resolve to the latest published platform installer; the Additional Releases link opens the release archive.
 
 ## Features
 
@@ -64,7 +64,7 @@ Build each native installer on its target OS (macOS signing/notarization is not 
 
 To publish installers, push a version tag such as `v2.0.0`. The GitHub Actions release workflow builds on macOS, Windows, and Linux, attaches the installers and `SHA256SUMS.txt`, and publishes that release. The website automatically links visitors to the matching installer from the latest published release.
 
-The GitHub Pages website is `index.html` at the repository root. `platform-redirect.js` detects the visitor OS and sends them to `mac.html`, `windows.html`, or `linux.html`. The EN/DE toggle translates the homepage and installer instructions; downloads show a thank-you confirmation. Each platform page displays the matching direct installer and its GitHub-provided SHA-256 digest. The macOS DMG opens with the app and an Applications shortcut for drag-and-drop installation. Linux offers the portable AppImage and a generated command to download, mark executable, and launch it. `site.css` and `os-pages.css` style the responsive pages; `os-download.js` resolves each installer URL and digest from the latest release.
+The GitHub Pages website is `index.html` at the repository root. `platform-redirect.js` detects the visitor OS and sends them to `mac.html`, `windows.html`, or `linux.html`. The language selector offers English, German, French, Simplified Chinese, Spanish, Japanese, and Korean, and can detect the browser language automatically. Downloads show a thank-you confirmation. Each platform page displays the matching direct installer and its GitHub-provided SHA-256 digest. The macOS DMG opens with the app and an Applications shortcut for drag-and-drop installation. Linux offers the portable AppImage and a generated command to download, mark executable, and launch it. `site.css` and `os-pages.css` style the responsive pages; `os-download.js` resolves each installer URL and digest from the latest release.
 
 ## Workflow
 

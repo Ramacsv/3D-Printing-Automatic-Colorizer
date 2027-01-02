@@ -76,7 +76,7 @@ import { locale, t } from './site-locale.js';
     const status = document.getElementById('download-status');
     const note = document.getElementById('release-note');
     const date = release.published_at
-      ? new Date(release.published_at).toLocaleDateString(locale === 'de' ? 'de-DE' : undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+      ? new Date(release.published_at).toLocaleDateString(locale === 'zh' ? 'zh-CN' : locale, { year: 'numeric', month: 'long', day: 'numeric' })
       : '';
     if (status) status.textContent = selected
       ? t(`Version ${release.tag_name}${date ? ` · ${date}` : ''} · direct download`, `Version ${release.tag_name}${date ? ` · ${date}` : ''} · direkter Download`)
